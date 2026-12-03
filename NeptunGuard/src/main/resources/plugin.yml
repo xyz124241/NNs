@@ -1,0 +1,23 @@
+name: NeptunGuard
+version: 1.0.0
+main: de.neptun.guard.NeptunGuard
+api-version: '1.21'
+author: Neptun
+description: World modes (hardcore, advancements, gamerules), owner protection and simple regions - all in menus
+commands:
+  nguard:
+    description: World rules menu
+    usage: /nguard [revive <player>|owner <add|remove|list> <name>]
+    permission: neptunguard.admin
+  nguardregion:
+    description: Region menu
+    usage: /nguardregion [wand|worlds]
+    aliases: [rg]
+    permission: neptunguard.admin
+permissions:
+  neptunguard.admin:
+    description: Use the menus
+    default: op
+  neptunguard.bypass:
+    description: Ignore region protection
+    default: op
