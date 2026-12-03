@@ -44,7 +44,7 @@ public final class WorldManager {
 
       ConfigurationSection var6 = this.cfg.getConfigurationSection("worlds");
       if (var6 != null) {
-         for (String var3 : new ArrayList(var6.getKeys(false))) {
+         for (String var3 : new ArrayList<String>(var6.getKeys(false))) {
             if (Bukkit.getWorld(var3) == null && var6.getBoolean(var3 + ".autoload", true)) {
                try {
                   this.createFromConfig(var3);
@@ -270,7 +270,7 @@ public final class WorldManager {
          if (var2.getWorld().equals(var1)) {
             return "The lobby is in this world. Set a new lobby first.";
          } else {
-            for (Player var4 : new ArrayList(var1.getPlayers())) {
+            for (Player var4 : new ArrayList<Player>(var1.getPlayers())) {
                var4.teleport(var2);
             }
 
@@ -316,7 +316,7 @@ public final class WorldManager {
 
       File var2;
       if ((var2 = new File(Bukkit.getWorldContainer(), var4)).exists()) {
-         try (Stream var11 = Files.walk(var2.toPath())) {
+         try (Stream<java.nio.file.Path> var11 = Files.walk(var2.toPath())) {
             var11.sorted(Comparator.reverseOrder()).forEach(var0 -> var0.toFile().delete());
          } catch (IOException var10) {
             return "Folder could not be deleted: " + var10.getMessage();

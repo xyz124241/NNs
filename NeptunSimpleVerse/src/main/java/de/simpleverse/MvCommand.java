@@ -494,7 +494,7 @@ public final class MvCommand implements CommandExecutor, TabCompleter {
 
                this.pl.worlds().setLocked(var5, true);
 
-               for (Player var7 : new ArrayList(var5.getPlayers())) {
+               for (Player var7 : new ArrayList<Player>(var5.getPlayers())) {
                   if (!this.pl.opEverywhere(var7)) {
                      var7.teleport(this.pl.worlds().lobby());
                      this.pl.msg(var7, "&fThe world was locked.");
@@ -603,7 +603,7 @@ public final class MvCommand implements CommandExecutor, TabCompleter {
    }
 
    public List<String> onTabComplete(CommandSender var1, Command var2, String var3, String[] var4) {
-      ArrayList var5 = new ArrayList();
+      ArrayList<String> var5 = new ArrayList<>();
       if (!this.pl.isAdmin(var1)) {
          if (var4.length == 1) {
             for (World var14 : Bukkit.getWorlds()) {
