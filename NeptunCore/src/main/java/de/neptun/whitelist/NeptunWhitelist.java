@@ -734,10 +734,10 @@ public final class NeptunWhitelist extends Module implements Listener, TabComple
                   return true;
                }
 
-               NeptunWhitelist.Category catx = this.categoryOf(a[1]);
-               this.msg(s, "\u00a7f" + a[1] + " \u00a78| \u00a77" + (catx == null ? "keine Kategorie" : catx.label));
-               Set<String> set = this.allowedOf(a[1]);
-               s.sendMessage(" \u00a77Befehle: \u00a7f" + (set.isEmpty() ? "-" : String.join(", ", set)));
+               NeptunWhitelist.Category displayCategory = this.categoryOf(a[1]);
+               this.msg(s, "\u00a7f" + a[1] + " \u00a78| \u00a77" + (displayCategory == null ? "keine Kategorie" : displayCategory.label));
+               Set<String> groupCommands = this.allowedOf(a[1]);
+               s.sendMessage(" \u00a77Befehle: \u00a7f" + (groupCommands.isEmpty() ? "-" : String.join(", ", groupCommands)));
                break;
             case "allow":
             case "deny":
@@ -760,12 +760,12 @@ public final class NeptunWhitelist extends Module implements Listener, TabComple
                   cmdName = cmdName.substring(1);
                }
 
-               Set<String> set = this.allowedOf(a[1]);
+               Set<String> allowedCommands = this.allowedOf(a[1]);
                boolean allow = sub.equals("allow");
                if (allow) {
-                  set.add(cmdName);
+                  allowedCommands.add(cmdName);
                } else {
-                  set.remove(cmdName);
+                  allowedCommands.remove(cmdName);
                }
 
                this.saveData();
@@ -786,9 +786,9 @@ public final class NeptunWhitelist extends Module implements Listener, TabComple
                   return true;
                }
 
-               String set = a[3].toLowerCase(Locale.ROOT);
+               String permissionValue = a[3].toLowerCase(Locale.ROOT);
                Boolean v;
-               switch (set) {
+               switch (permissionValue) {
                   case "true":
                      v = Boolean.TRUE;
                      break;
@@ -826,14 +826,14 @@ public final class NeptunWhitelist extends Module implements Listener, TabComple
                   return true;
                }
 
-               NeptunWhitelist.Category catx = NeptunWhitelist.Category.parse(a[2]);
-               if (catx == null) {
+               NeptunWhitelist.Category parsedCategory = NeptunWhitelist.Category.parse(a[2]);
+               if (parsedCategory == null) {
                   this.msg(s, "\u00a7cKategorie: staff, buy, other oder none.");
                   return true;
                }
 
-               this.setCategory(a[1], catx);
-               this.msg(s, "\u00a7f" + a[1] + " \u00a77ist jetzt in \u00a7f" + catx.label);
+               this.setCategory(a[1], parsedCategory);
+               this.msg(s, "\u00a7f" + a[1] + " \u00a77ist jetzt in \u00a7f" + parsedCategory.label);
                break;
             case "manager":
                if (!this.adminOnly(s)) {
